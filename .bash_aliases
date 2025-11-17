@@ -49,6 +49,7 @@ alias dupa='echo "${PATH}" | tr ":" "\n" | sort | uniq -D'
 alias ssh='TERM="xterm-256color" ssh'
 alias bfg='java -jar "${HOME}/.local/bin/bfg.jar"'
 alias toc='java -jar "${HOME}/.local/bin/bitdowntoc.jar"'
+alias timeis='watch --interval 0.1 --precise timedatectl'
 
 vpc() {
     if [[ -z "${1}" ]]; then
