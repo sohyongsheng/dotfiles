@@ -70,19 +70,30 @@ vpd() {
     fi
 }
 
+# json() {
+#     # Input is piped in.
+#     if [[ -z "${1}" ]]; then
+#         python -m json.tool \
+#             | pygmentize -l json -O 'style = monokai' \
+#             | less --RAW-CONTROL-CHARS
+#     # Input comes from a file.
+#     else
+#         python -m json.tool "${1}" \
+#             | pygmentize -l json -O  'style = monokai' \
+#             | less --RAW-CONTROL-CHARS
+#     fi
+# }
+
 json() {
     # Input is piped in.
     if [[ -z "${1}" ]]; then
-        python -m json.tool \
-            | pygmentize -l json -O 'style = monokai' \
-            | less --RAW-CONTROL-CHARS
+        jq --color-output . | less --RAW-CONTROL-CHARS
     # Input comes from a file.
     else
-        python -m json.tool "${1}" \
-            | pygmentize -l json -O  'style = monokai' \
-            | less --RAW-CONTROL-CHARS
+        jq --color-output . "${1}" | less --RAW-CONTROL-CHARS
     fi
 }
+
 
 # Check largest files in a Git repo.
 gila() {
