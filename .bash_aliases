@@ -50,6 +50,7 @@ alias ssh='TERM="xterm-256color" ssh'
 alias bfg='java -jar "${HOME}/.local/bin/bfg.jar"'
 alias toc='java -jar "${HOME}/.local/bin/bitdowntoc.jar"'
 alias timeis='watch --interval 0.1 --precise timedatectl'
+alias rpr='realpath --relative-to'
 
 vpc() {
     if [[ -z "${1}" ]]; then
