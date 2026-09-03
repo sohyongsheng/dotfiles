@@ -81,6 +81,8 @@ nnoremap <leader><Space> :nohlsearch<CR>
 autocmd FileType c,cpp,cs,java setlocal commentstring=//\ %s
 autocmd FileType text setlocal commentstring=#\ %s
 autocmd FileType yaml,markdown,toml setlocal tabstop=2 softtabstop=2 shiftwidth=2 expandtab
+" autocmd FileType markdown setlocal commentstring=<!--\ %s\ -->
+autocmd FileType markdown setlocal commentstring=>\ %s
 autocmd FileType dirvish nnoremap <silent><buffer> l :<C-U>.call dirvish#open("edit", 0)<CR>
 autocmd FileType dirvish nnoremap <silent><buffer> h :<C-U>exe "Dirvish %:h".repeat(":h",v:count1)<CR>
 
@@ -98,3 +100,4 @@ nnoremap <leader>cod :let @+=expand("%:p:h")<CR>
 " https://github.com/Exafunction/windsurf.vim
 " Disable Windsurf. 
 let g:codeium_enabled = v:false
+
